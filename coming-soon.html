@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon — March 17 | Owner's Real Advocate</title>
+<meta name="description" content="Owner's Real Advocate launches March 17, 2026. Free tools, guides, and expert advocacy for California home buyers and sellers — built by a 23-year title and escrow professional.">
+<meta name="robots" content="index, follow">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a1628;
+    --surface: #0f1e35;
+    --surface2: #162440;
+    --surface3: #1c2c4a;
+    --border: #1e3050;
+    --border2: #2a3f5f;
+    --text: #f0ece4;
+    --text-muted: #8899bb;
+    --text-dim: #445577;
+    --gold: #c9933a;
+    --gold2: #e8b96a;
+    --gold-dim: #6b4d1a;
+    --green: #55c888;
+    --red: #e05555;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,147,58,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,147,58,0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  .site-nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 58px;
+  }
+  .nav-brand { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--gold2); }
+  .launch-badge {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold-dim);
+    padding: 5px 14px; border-radius: 2px;
+  }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px 80px; position: relative; z-index: 1; }
+
+  /* HERO */
+  .launch-hero {
+    padding: 64px 0 52px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 10.5px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::after { content: ''; flex: 0 0 36px; height: 1px; background: var(--gold-dim); }
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 900; line-height: 1.04;
+    letter-spacing: -0.02em; margin-bottom: 20px;
+  }
+  .hero-h1 em { color: var(--gold); font-style: italic; }
+  .hero-desc { font-size: 15px; color: var(--text-muted); line-height: 1.75; }
+  .hero-desc strong { color: var(--text); font-weight: 500; }
+
+  /* LAUNCH CARD */
+  .launch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 32px 28px;
+  }
+  .card-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 9.5px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-dim); margin-bottom: 18px; text-align: center;
+  }
+
+  /* COUNTDOWN */
+  .countdown {
+    display: flex; gap: 6px;
+    justify-content: center; align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  .cd-unit { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .cd-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 58px; line-height: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-top: 2px solid var(--gold-dim);
+    min-width: 70px; text-align: center;
+    padding: 10px 6px 6px; border-radius: 4px;
+    transition: color 0.25s, border-top-color 0.25s;
+  }
+  .cd-num.flash { color: var(--gold2); border-top-color: var(--gold); }
+  .cd-sep { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--gold-dim); padding-top: 10px; }
+  .cd-lbl { font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
+
+  .card-divider { height: 1px; background: var(--border); margin: 0 0 20px; }
+  .card-form-label {
+    font-family: 'DM Mono', monospace; font-size: 9.5px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px; text-align: center;
+  }
+  .email-row { display: flex; gap: 8px; }
+  .email-input {
+    flex: 1; background: var(--surface2);
+    border: 1px solid var(--border2); color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    padding: 11px 14px; border-radius: 4px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .email-input:focus { border-color: var(--gold); }
+  .email-input::placeholder { color: var(--text-dim); }
+  .email-btn {
+    background: var(--gold); color: #0a1628;
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: 12px;
+    padding: 11px 18px; border-radius: 4px;
+    cursor: pointer; white-space: nowrap;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .email-btn:hover { background: var(--gold2); }
+  .email-btn:active { transform: scale(0.97); }
+  .email-note {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    color: var(--text-dim); text-align: center;
+    margin-top: 10px; letter-spacing: 0.06em;
+  }
+  .email-success {
+    display: none;
+    background: rgba(85,200,136,0.07);
+    border: 1px solid rgba(85,200,136,0.25);
+    border-radius: 5px; padding: 14px 18px;
+    font-size: 13px; color: var(--green); text-align: center;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-dim); margin-bottom: 24px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+
+  /* RESOURCES GRID */
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px; margin-bottom: 56px;
+  }
+  .resource-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 28px;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .resource-card:hover { border-color: var(--gold-dim); background: var(--surface2); }
+  .resource-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--gold); opacity: 0; transition: opacity 0.2s;
+  }
+  .resource-card:hover::before { opacity: 1; }
+  .resource-tag {
+    font-family: 'DM Mono', monospace; font-size: 9.5px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px; display: inline-block;
+  }
+  .resource-title {
+    font-family: 'Playfair Display', serif; font-size: 18px;
+    font-weight: 700; margin-bottom: 10px; line-height: 1.25;
+  }
+  .resource-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+  .coming-chip {
+    display: inline-block; margin-top: 16px;
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold-dim); border: 1px solid var(--gold-dim);
+    padding: 3px 10px; border-radius: 2px;
+  }
+  .live-chip {
+    display: inline-block; margin-top: 16px;
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--green); border: 1px solid rgba(85,200,136,0.35);
+    padding: 3px 10px; border-radius: 2px;
+  }
+
+  /* BIO */
+  .bio-section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 44px 48px; margin-bottom: 56px;
+    display: grid; grid-template-columns: 3px 1fr; gap: 32px;
+  }
+  .bio-accent { background: var(--gold); border-radius: 2px; }
+  .bio-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.18em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .bio-heading {
+    font-family: 'Playfair Display', serif; font-size: 24px;
+    font-weight: 700; margin-bottom: 24px; line-height: 1.2;
+  }
+  .bio-heading span { color: var(--gold); font-style: italic; }
+  .bio-body p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 16px; }
+  .bio-body p:last-of-type { margin-bottom: 0; }
+  .bio-body strong { color: var(--text); font-weight: 500; }
+  .bio-stats {
+    display: flex; gap: 32px; margin-top: 28px;
+    padding-top: 24px; border-top: 1px solid var(--border); flex-wrap: wrap;
+  }
+  .bio-stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: var(--gold); line-height: 1; }
+  .bio-stat-lbl { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); margin-top: 6px; }
+
+  /* DISCLAIMER */
+  .disclaimer-footer {
+    border: 1px solid var(--gold-dim); border-left: 4px solid var(--gold);
+    border-radius: 6px; background: rgba(201,147,58,0.04); padding: 28px 32px;
+  }
+  .disclaimer-footer-head {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .disclaimer-footer-head::after { content: ''; flex: 1; height: 1px; background: var(--gold-dim); opacity: 0.4; }
+  .disclaimer-footer p { font-size: 12.5px; color: var(--text-muted); line-height: 1.75; margin-bottom: 10px; }
+  .disclaimer-footer p:last-child { margin-bottom: 0; }
+  .disclaimer-footer strong { color: var(--text); font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .launch-hero { grid-template-columns: 1fr; gap: 36px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px 60px; }
+    .site-nav { padding: 0 20px; }
+    .bio-section { grid-template-columns: 1fr; padding: 28px 24px; }
+    .bio-accent { display: none; }
+    .email-row { flex-direction: column; }
+    .cd-num { min-width: 58px; font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-brand">Owner's Real Advocate</div>
+  <div class="launch-badge">Launching March 17</div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="launch-hero">
+    <div>
+      <div class="hero-eyebrow">California Real Estate Consumer Advocacy</div>
+      <h1 class="hero-h1">Know What You're<br><em>Signing.</em></h1>
+      <p class="hero-desc">Free tools and guides built from <strong>23 years inside California title and escrow</strong> — so you can walk into your transaction informed, whether you're working with an agent or completely on your own. No commission. No agenda. Just clarity.</p>
+    </div>
+
+    <div class="launch-card">
+      <div class="card-eyebrow">Launching In</div>
+      <div class="countdown">
+        <div class="cd-unit"><div class="cd-num" id="cd-days">--</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cd-hours">--</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cd-mins">--</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cd-secs">--</div><div class="cd-lbl">Secs</div></div>
+      </div>
+
+      <div class="card-divider"></div>
+      <div class="card-form-label">Get Notified at Launch</div>
+      <div id="emailForm">
+        <div class="email-row">
+          <input type="email" class="email-input" id="emailInput" placeholder="your@email.com">
+          <button class="email-btn" onclick="submitEmail()">Notify Me</button>
+        </div>
+        <p class="email-note">One email at launch. Never sold or shared.</p>
+      </div>
+      <div class="email-success" id="emailSuccess">✓ &nbsp;You're on the list — we'll email you on March 17.</div>
+    </div>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="section-label">All Tools &amp; Guides — Available March 17</div>
+  <div class="resources-grid">
+
+    <div class="resource-card">
+      <div class="resource-tag">Interactive Tool</div>
+      <div class="resource-title">Closing Statement Analyzer</div>
+      <p class="resource-desc">See exactly how much of your equity goes to agent commissions across California markets. Enter your own numbers and compare real transactions side by side.</p>
+      <span class="live-chip">✓ Live at Launch</span>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-tag">Document Guide</div>
+      <div class="resource-title">Understanding Your Disclosure Package</div>
+      <p class="resource-desc">What each disclosure form actually means — the Agency Relationship, Buyer's Investigation Advisory, and the forms your agent hands you to sign on day one.</p>
+      <span class="coming-chip">Available March 17</span>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-tag">Know Your Rights</div>
+      <div class="resource-title">Real Estate Agent Red Flags</div>
+      <p class="resource-desc">Pressure tactics, last-minute addendums, dual agency conflicts — learn to recognize the warning signs that your agent may not be acting in your best interest.</p>
+      <span class="coming-chip">Available March 17</span>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-tag">Buying Without an Agent</div>
+      <div class="resource-title">How to Buy a Home Without a Buyer's Agent</div>
+      <p class="resource-desc">A step-by-step overview of the California purchase process — what documents you'll receive, what they mean, and how to protect yourself without representation.</p>
+      <span class="coming-chip">Available March 17</span>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-tag">Selling Without an Agent</div>
+      <div class="resource-title">How to Sell Your Home Without a Listing Agent</div>
+      <p class="resource-desc">Understand your disclosure obligations, what closing costs to expect, and how escrow and title work when you're selling on your own in California.</p>
+      <span class="coming-chip">Available March 17</span>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-tag">Property Tax</div>
+      <div class="resource-title">What Is Mello-Roos?</div>
+      <p class="resource-desc">Special tax districts, CFD bonds, accelerated foreclosure rights — what every California buyer needs to know before purchasing in a Mello-Roos community.</p>
+      <span class="coming-chip">Available March 17</span>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-tag">Escrow Explained</div>
+      <div class="resource-title">What Escrow Does — And Doesn't Do</div>
+      <p class="resource-desc">Escrow is a neutral third party. They confirm documents are in place — they don't explain your contract to you. Understanding this distinction could save you from signing something you don't understand.</p>
+      <span class="coming-chip">Available March 17</span>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-tag">Title Explained</div>
+      <div class="resource-title">Understanding Your Title Report</div>
+      <p class="resource-desc">Liens, easements, encumbrances, vesting — what the exceptions on your title report actually mean, and which ones should give you pause before closing.</p>
+      <span class="coming-chip">Available March 17</span>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-tag">Contract Terms</div>
+      <div class="resource-title">Addendums, Contingencies &amp; What You're Agreeing To</div>
+      <p class="resource-desc">Last-minute addendums are common — and commonly misunderstood. Know what contingency removal means, what you're waiving, and what your options actually are.</p>
+      <span class="coming-chip">Available March 17</span>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-tag">Federal Requirement</div>
+      <div class="resource-title">FinCEN Reporting — What Buyers &amp; Sellers Need to Know</div>
+      <p class="resource-desc">Federal reporting requirements now in effect. Understand what information escrow will collect, why, and what happens if it isn't provided on time.</p>
+      <span class="coming-chip">Available March 17</span>
+    </div>
+
+  </div>
+
+  <!-- BIO -->
+  <div class="bio-section">
+    <div class="bio-accent"></div>
+    <div>
+      <div class="bio-eyebrow">About Owner's Real Advocate</div>
+      <div class="bio-heading">23 Years Inside the Transaction. <span>Now on Your Side.</span></div>
+      <div class="bio-body">
+        <p>The founder of Owner's Real Advocate brings 23 years of experience working at the center of California real estate transactions — 11 years as a Title Officer and 12 years as a Senior Escrow Officer.</p>
+        <p>As a Title Officer, the work went well beyond pulling a standard report. It meant researching complete chains of title from patent to present, mapping legal descriptions, determining insurable access, and identifying every lien, easement, and encumbrance that could affect ownership. <strong>Most consumers — and many agents — never see that layer of a transaction. That insider knowledge is rare, and it matters.</strong></p>
+        <p>As a Senior Escrow Officer, what became clear over 12 years was a pattern: addendums appearing at the last minute, signed by buyers and sellers who didn't fully understand what they were agreeing to — often under pressure from their agent to just sign and move forward. Escrow is a neutral third party. It is not our role to explain contract terms or advocate for either side. We confirm the documents are there. <strong>We don't tell you what they mean for you.</strong></p>
+        <p>That distinction — between a transaction that closes and a transaction you actually understood — is exactly what Owner's Real Advocate was built to address.</p>
+        <div class="bio-stats">
+          <div><div class="bio-stat-num">11</div><div class="bio-stat-lbl">Years — Title Officer</div></div>
+          <div><div class="bio-stat-num">12</div><div class="bio-stat-lbl">Years — Sr. Escrow Officer</div></div>
+          <div><div class="bio-stat-num">23</div><div class="bio-stat-lbl">Years Total Experience</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer-footer">
+    <div class="disclaimer-footer-head">Important Disclosure — Owner's Real Advocate</div>
+    <p><strong>Owner's Real Advocate is a consumer advocacy service and is not a law firm.</strong> We are not licensed attorneys and do not provide legal advice or legal representation. Our role is to offer guidance, education, and support to help you understand your real estate transaction and identify potential issues.</p>
+    <p>For any legal matters, including contract interpretation, dispute resolution, or legal claims, we strongly recommend consulting a licensed real estate attorney.</p>
+    <p>If you have questions about your legal rights or need formal legal advice, please seek assistance from a qualified attorney. <strong>Our services are designed to complement, not replace, legal counsel.</strong></p>
+  </div>
+
+</div>
+
+<script>
+  const launch = new Date('2026-03-17T08:00:00-07:00');
+  function pad(n) { return String(n).padStart(2,'0'); }
+
+  function tick() {
+    const diff = launch - new Date();
+    if (diff <= 0) {
+      ['cd-days','cd-hours','cd-mins','cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
+      return;
+    }
+    document.getElementById('cd-days').textContent  = pad(Math.floor(diff / 86400000));
+    document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    document.getElementById('cd-mins').textContent  = pad(Math.floor((diff % 3600000) / 60000));
+    const sEl = document.getElementById('cd-secs');
+    sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+    sEl.classList.add('flash');
+    setTimeout(() => sEl.classList.remove('flash'), 280);
+  }
+  tick(); setInterval(tick, 1000);
+
+  function submitEmail() {
+    const input = document.getElementById('emailInput');
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) { input.style.borderColor = '#e05555'; input.focus(); return; }
+    input.style.borderColor = '';
+    document.getElementById('emailForm').style.display = 'none';
+    document.getElementById('emailSuccess').style.display = 'block';
+    // TODO: POST to Mailchimp / Formspree / ConvertKit
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('emailInput').addEventListener('keydown', e => { if (e.key === 'Enter') submitEmail(); });
+  });
+</script>
+</body>
+</html>
